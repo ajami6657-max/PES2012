@@ -53,6 +53,9 @@ class MainActivity : Activity() {
         addMenuButton(root, "لیگ‌های معتبر جهان ۲۰۲۷", null) {
             showWorldLeagues()
         }
+        addMenuButton(root, "نقل‌وانتقالات ۲۰۲۷", null) {
+            showTransfers()
+        }
         addMenuButton(root, "لیگ قهرمانان آسیا ۲", "نماینده ثبت‌شده ایران: گل‌گهر سیرجان")
 
         val status = TextView(this).apply {
@@ -94,6 +97,23 @@ class MainActivity : Activity() {
         )
     }
 
+
+
+    private fun showTransfers() {
+        AlertDialog.Builder(this)
+            .setTitle("نقل‌وانتقالات فصل ۲۰۲۶–۲۰۲۷")
+            .setMessage(
+                "پنجره تابستانی ۲۰۲۶ و پنجره زمستانی ۲۰۲۷\\n\\n" +
+                "• انتقال دائمی\\n" +
+                "• انتقال قرضی و قرضی با بند خرید\\n" +
+                "• بازیکنان آزاد و پیش‌قرارداد\\n" +
+                "• مبلغ انتقال و مدت قرارداد\\n" +
+                "• باشگاه مبدأ و مقصد\\n\\n" +
+                "فقط انتقال‌های تأییدشده رسمی در فهرست قطعی ثبت می‌شوند. شایعات و انتقال‌های در انتظار ثبت جداگانه نمایش داده خواهند شد. تاریخ پنجره‌ها برای هر لیگ باید از مرجع رسمی همان کشور تأیید شود."
+            )
+            .setPositiveButton("باشه", null)
+            .show()
+    }
 
     private fun showWorldLeagues() {
         AlertDialog.Builder(this)
