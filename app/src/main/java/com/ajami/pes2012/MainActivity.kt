@@ -52,7 +52,8 @@ class MainActivity : Activity() {
         }
         addMenuButton(root, "لیگ‌های معتبر جهان ۲۰۲۷", null) {
             showWorldLeagues()
-        }\n        addMenuButton(root, "لیگ قهرمانان آسیا ۲", "نماینده ثبت‌شده ایران: گل‌گهر سیرجان")
+        }
+        addMenuButton(root, "لیگ قهرمانان آسیا ۲", "نماینده ثبت‌شده ایران: گل‌گهر سیرجان")
 
         val status = TextView(this).apply {
             text = nativeBuildInfo()
