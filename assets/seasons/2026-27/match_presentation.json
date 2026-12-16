@@ -1,0 +1,88 @@
+{
+  "season": "2026-27",
+  "status": "design-specification",
+  "assetPolicy": "Use original or properly licensed player and coach likenesses, face scans, photographs, club marks and kits. Do not fabricate real-person likenesses or present generated faces as authentic.",
+  "target": {
+    "platform": "Android",
+    "architecture": "arm64-v8a",
+    "gpu": "Mali (Galaxy A53 target)",
+    "renderer": "Vulkan when available; OpenGL ES fallback",
+    "performanceTarget": "adaptive 30 FPS"
+  },
+  "playerLikeness": {
+    "goal": "recognizable photorealistic 3D player likenesses based on licensed reference assets",
+    "features": [
+      "verified facial proportions",
+      "skin tone and texture",
+      "hair and facial hair",
+      "eye and mouth animation",
+      "expression set for gameplay",
+      "LOD facial meshes",
+      "mobile texture compression"
+    ],
+    "identityDataFields": [
+      "playerId",
+      "fullName",
+      "clubId",
+      "referenceAssetLicense",
+      "faceModelAsset",
+      "hairModelAsset",
+      "lastVerified"
+    ],
+    "status": "awaiting-licensed-player-face-assets"
+  },
+  "coaches": {
+    "presentation": [
+      "head coach in technical area",
+      "assistant coaches and bench staff",
+      "standing and seated states",
+      "talking and tactical pointing",
+      "celebration and frustration reactions",
+      "fourth-official interaction"
+    ],
+    "animationStates": [
+      "idle",
+      "walk",
+      "talk",
+      "point",
+      "clap",
+      "celebrate",
+      "protest",
+      "sit"
+    ],
+    "status": "design-spec-only-awaiting-licensed-likenesses"
+  },
+  "var": {
+    "reviewCategories": [
+      "goal_or_no_goal",
+      "offside",
+      "penalty_or_no_penalty",
+      "direct_red_card",
+      "mistaken_identity"
+    ],
+    "flow": [
+      "incident_detected",
+      "review_recommended",
+      "referee_reviewing",
+      "slow_motion_replay",
+      "decision_confirmed",
+      "match_resumes"
+    ],
+    "presentation": [
+      "VAR screen graphic",
+      "referee headset animation",
+      "replay angle selector",
+      "decision announcement overlay"
+    ],
+    "integrity": "VAR decisions must be driven by match simulation event data and configured review rules; UI alone is not a functioning VAR system.",
+    "status": "design-spec-only"
+  },
+  "mobileOptimization": [
+    "facial LOD by camera distance",
+    "compressed textures",
+    "shared crowd and bench materials",
+    "animation update throttling for off-camera characters",
+    "adaptive shadow and post-processing quality"
+  ],
+  "note": "This file is a production specification, not proof that 3D assets, VAR logic, or coach animations have been implemented."
+}
