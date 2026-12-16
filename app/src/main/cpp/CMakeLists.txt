@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(pes2012_native LANGUAGES CXX)
+add_library(pes2012_native SHARED native_engine.cpp)
+find_library(log-lib log)
+find_library(vulkan-lib vulkan)
+target_link_libraries(pes2012_native ${log-lib} ${vulkan-lib})
