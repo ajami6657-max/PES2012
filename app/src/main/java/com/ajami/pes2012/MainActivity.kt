@@ -50,7 +50,7 @@ class MainActivity : Activity() {
         addMenuButton(root, "لیگ نخبگان آسیا", null) {
             showAfcElite()
         }
-        addMenuButton(root, "لیگ قهرمانان آسیا ۲", "نماینده ثبت‌شده ایران: گل‌گهر سیرجان")
+        addMenuButton(root, "لیگ‌های معتبر جهان ۲۰۲۷", null) {\n            showWorldLeagues()\n        }\n        addMenuButton(root, "لیگ قهرمانان آسیا ۲", "نماینده ثبت‌شده ایران: گل‌گهر سیرجان")
 
         val status = TextView(this).apply {
             text = nativeBuildInfo()
@@ -89,6 +89,34 @@ class MainActivity : Activity() {
                 ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = 8 }
         )
+    }
+
+
+    private fun showWorldLeagues() {
+        AlertDialog.Builder(this)
+            .setTitle("لیگ‌های جهان | فصل ۲۰۲۶–۲۰۲۷")
+            .setMessage(
+                "اروپا:\\n" +
+                "• لیگ برتر انگلیس (Premier League)\\n" +
+                "• لالیگا اسپانیا (LaLiga)\\n" +
+                "• بوندس‌لیگا آلمان\\n" +
+                "• سری‌آ ایتالیا\\n" +
+                "• لیگ ۱ فرانسه\\n" +
+                "• اردیویسه هلند\\n" +
+                "• لیگ پرتغال\\n" +
+                "• سوپرلیگ ترکیه\\n\\n" +
+                "آسیا و خاورمیانه:\\n" +
+                "• لیگ برتر ایران\\n" +
+                "• لیگ حرفه‌ای عربستان\\n" +
+                "• لیگ نخبگان آسیا و ACL Two\\n" +
+                "• J1 ژاپن و K League کره جنوبی\\n\\n" +
+                "آمریکا:\\n" +
+                "• MLS آمریکا\\n" +
+                "• سری‌آ برزیل و لیگ برتر آرژانتین\\n\\n" +
+                "توجه: این‌ها در کاتالوگ فصل ثبت شده‌اند؛ فهرست باشگاه‌ها و ترکیب بازیکنان ۲۰۲۶/۲۷ باید از منابع رسمی تأیید شود."
+            )
+            .setPositiveButton("باشه", null)
+            .show()
     }
 
     private fun showAfcElite() {
