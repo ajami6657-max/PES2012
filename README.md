@@ -23,6 +23,6 @@ The GitHub Actions workflow builds the debug APK for arm64-v8a.
 3. Native rendering and pitch prototype
 4. Player movement, ball physics, match rules and touch controls
 5. Menus, teams and legal user-provided content
-6. Performance profiling on the Galaxy A53
+6. Realistic licensed player likenesses, facial animation and coach/technical-area presentation\n7. VAR review flow: goal/offside, penalty, direct red-card and mistaken-identity reviews with replay UI\n8. Performance profiling on the Galaxy A53
 
-A successful CI build does not prove that the APK has been tested on a physical Galaxy A53.
+A successful CI build does not prove that the APK has been tested on a physical Galaxy A53. Player likenesses, VAR logic, coach models and animations remain roadmap items until implemented and tested; menu entries only describe planned features.
