@@ -1,0 +1,109 @@
+package com.ajami.pes2012
+
+import android.app.Activity
+import android.app.AlertDialog
+import android.os.Bundle
+import android.graphics.Color
+import android.view.Gravity
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.TextView
+
+class MainActivity : Activity() {
+    private external fun nativeBuildInfo(): String
+
+    companion object {
+        init { System.loadLibrary("pes2012_native") }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(24, 36, 24, 24)
+            setBackgroundColor(Color.rgb(12, 35, 29))
+        }
+
+        val title = TextView(this).apply {
+            text = "PES 2012 Native"
+            textSize = 28f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+        }
+
+        val subtitle = TextView(this).apply {
+            text = "فصل ۲۰۲۶–۲۰۲۷"
+            textSize = 17f
+            setTextColor(Color.rgb(210, 235, 220))
+            gravity = Gravity.CENTER
+            setPadding(0, 10, 0, 28)
+        }
+
+        root.addView(title)
+        root.addView(subtitle)
+
+        addMenuButton(root, "لیگ برتر ایران", "لیگ برتر خلیج فارس\n۱۸ تیم | فصل ۲۰۲۶–۲۰۲۷")
+        addMenuButton(root, "جام حذفی ایران", "جام حذفی ایران\nفهرست تیم‌ها پس از اعلام رسمی تکمیل می‌شود.")
+        addMenuButton(root, "لیگ نخبگان آسیا", null) {
+            showAfcElite()
+        }
+        addMenuButton(root, "لیگ قهرمانان آسیا ۲", "نماینده ثبت‌شده ایران: گل‌گهر سیرجان")
+
+        val status = TextView(this).apply {
+            text = nativeBuildInfo()
+            textSize = 13f
+            setTextColor(Color.rgb(180, 205, 190))
+            gravity = Gravity.CENTER
+            setPadding(0, 28, 0, 0)
+        }
+        root.addView(status)
+        setContentView(root)
+    }
+
+    private fun addMenuButton(
+        parent: LinearLayout,
+        label: String,
+        message: String?,
+        action: (() -> Unit)? = null
+    ) {
+        val button = Button(this).apply {
+            text = label
+            textSize = 16f
+            isAllCaps = false
+            setOnClickListener {
+                if (action != null) action()
+                else AlertDialog.Builder(this@MainActivity)
+                    .setTitle(label)
+                    .setMessage(message ?: "")
+                    .setPositiveButton("باشه", null)
+                    .show()
+            }
+        }
+        parent.addView(
+            button,
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = 8 }
+        )
+    }
+
+    private fun showAfcElite() {
+        AlertDialog.Builder(this)
+            .setTitle("لیگ نخبگان آسیا ۲۰۲۶–۲۰۲۷")
+            .setMessage(
+                "AFC Champions League Elite\n\n" +
+                "نمایندگان ایران در مرحله لیگ:\n" +
+                "• استقلال\n" +
+                "• تراکتور\n\n" +
+                "منطقه: غرب آسیا\n" +
+                "فرمت: ۳۲ تیم (۱۶ تیم غرب و ۱۶ تیم شرق)\n\n" +
+                "برنامه مسابقات و ترکیب بازیکنان پس از تأیید رسمی اضافه می‌شود."
+            )
+            .setPositiveButton("باشه", null)
+            .show()
+    }
+}
