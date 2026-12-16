@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 2,
+  "season": "2026/27",
+  "gameUpdateLabel": "2027 Season Update",
+  "rosterPolicy": "Only publish real player names, positions, shirt numbers and ratings after verification against current official club/league sources. Empty arrays are intentional; do not generate fictional players and label them real.",
+  "playerRecordSchema": {
+    "id": "string",
+    "name": "string",
+    "clubId": "string",
+    "position": "GK|CB|LB|RB|DMF|CMF|AMF|LWF|RWF|SS|CF",
+    "shirtNumber": "integer|null",
+    "nationality": "ISO-3166-1 alpha-3",
+    "overall": "integer|null",
+    "sourceUrl": "string",
+    "verifiedAt": "ISO-8601"
+  },
+  "competitions": [
+    {
+      "id": "iran_pro_league",
+      "name": "Persian Gulf Pro League",
+      "country": "IRN",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teamCount": 18,
+      "teams": [
+        {
+          "id": "sepahan",
+          "officialName": "Foolad Mobarakeh Sepahan SC",
+          "shortName": "Sepahan",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "persepolis",
+          "officialName": "Persepolis FC",
+          "shortName": "Persepolis",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "esteghlal",
+          "officialName": "Esteghlal FC",
+          "shortName": "Esteghlal",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "tractor",
+          "officialName": "Tractor FC",
+          "shortName": "Tractor",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "foolad",
+          "officialName": "Foolad Khuzestan FC",
+          "shortName": "Foolad",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "gol_gohar",
+          "officialName": "Gol Gohar FC Sirjan",
+          "shortName": "Gol Gohar",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "malavan",
+          "officialName": "Malavan Bandar Anzali FC",
+          "shortName": "Malavan",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "zob_ahan",
+          "officialName": "Zob Ahan FC",
+          "shortName": "Zob Ahan",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "shams_azar",
+          "officialName": "Shams Azar Qazvin",
+          "shortName": "Shams Azar",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "chadormalu",
+          "officialName": "Chadormalu Sports Club",
+          "shortName": "Chadormalu",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "kheybar",
+          "officialName": "Kheybar Khorramabad",
+          "shortName": "Kheybar",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "paykan",
+          "officialName": "Paykan FC",
+          "shortName": "Paykan",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "nassaji",
+          "officialName": "Nassaji Mazandaran",
+          "shortName": "Nassaji",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "fajr_sepasi",
+          "officialName": "Basij Moghavemat Shahid Sepasi Fars FC",
+          "shortName": "Fajr Sepasi",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "aluminium_arak",
+          "officialName": "Aluminium Arak FC",
+          "shortName": "Aluminium Arak",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "esteghlal_khuzestan",
+          "officialName": "Esteghlal Meli-Sanati Khuzestan FC",
+          "shortName": "Esteghlal Khuzestan",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "sanat_naft",
+          "officialName": "Sanat Naft FC",
+          "shortName": "Sanat Naft",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        },
+        {
+          "id": "mes_shahr_babak",
+          "officialName": "Mes Shahr-e Babak Kerman FC",
+          "shortName": "Mes Shahr-e Babak",
+          "country": "IRN",
+          "rosterStatus": "awaiting-verified-2026-27-roster",
+          "players": []
+        }
+      ]
+    },
+    {
+      "id": "hazfi_cup",
+      "name": "Hazfi Cup",
+      "country": "IRN",
+      "format": {
+        "type": "knockout"
+      },
+      "entrantsStatus": "awaiting-official-2026-27-entry-list",
+      "teams": []
+    },
+    {
+      "id": "acl_elite",
+      "name": "AFC Champions League Elite",
+      "region": "Asia",
+      "format": {
+        "leagueStageTeams": 32,
+        "west": 16,
+        "east": 16
+      },
+      "teams": [
+        {
+          "id": "esteghlal",
+          "name": "Esteghlal FC",
+          "country": "IRN",
+          "status": "league-stage-entry"
+        },
+        {
+          "id": "tractor",
+          "name": "Tractor FC",
+          "country": "IRN",
+          "status": "league-stage-entry"
+        }
+      ],
+      "sourceUrl": "https://www.the-afc.com/en/club/afc_champions_league_elite.html/news/expanded-aclelite-set-league-stage-draw"
+    },
+    {
+      "id": "acl_two",
+      "name": "AFC Champions League Two",
+      "region": "Asia",
+      "teams": [
+        {
+          "id": "gol_gohar",
+          "name": "Gol Gohar Sirjan SC",
+          "country": "IRN",
+          "status": "direct-group-stage-entry"
+        }
+      ],
+      "sourceUrl": "https://www.the-afc.com/en/more/afc_competitions.html/news/202627-line-ups-confirmed-for-afc-men%E2%80%99s-club-competitions"
+    }
+  ],
+  "contentPolicy": {
+    "clubAndPlayerNames": "Factual data only; verify before release.",
+    "logosAndKits": "Use licensed/user-provided assets or original non-infringing designs.",
+    "gameAssets": "Do not include proprietary PES 2012 assets."
+  }
+}
