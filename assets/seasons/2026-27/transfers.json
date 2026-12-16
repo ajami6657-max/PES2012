@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "updateLabel": "2027 Transfer Update",
+  "policy": "Only confirmed transfers may be marked official. Rumours and pending deals must remain separate. Verify dates, fees, contract length and club registration with official club, league or federation sources.",
+  "windows": [
+    {
+      "id": "summer_2026",
+      "name": "Summer 2026",
+      "status": "country-specific-dates-pending-official-verification",
+      "startDate": null,
+      "endDate": null,
+      "scope": "Each league has its own registration window."
+    },
+    {
+      "id": "winter_2027",
+      "name": "Winter 2027",
+      "status": "country-specific-dates-pending-official-verification",
+      "startDate": null,
+      "endDate": null,
+      "scope": "Each league has its own registration window."
+    }
+  ],
+  "transferTypes": [
+    "permanent",
+    "loan",
+    "loan_with_option",
+    "loan_with_obligation",
+    "free_agent",
+    "pre_contract"
+  ],
+  "statuses": [
+    "official",
+    "pending_registration",
+    "rumour",
+    "cancelled"
+  ],
+  "recordSchema": {
+    "id": "string",
+    "playerId": "string|null",
+    "playerName": "string",
+    "fromClubId": "string|null",
+    "fromClubName": "string|null",
+    "toClubId": "string|null",
+    "toClubName": "string|null",
+    "transferType": "permanent|loan|loan_with_option|loan_with_obligation|free_agent|pre_contract",
+    "fee": {
+      "amount": "number|null",
+      "currency": "ISO-4217|null",
+      "display": "string|null"
+    },
+    "contractUntil": "YYYY-MM-DD|null",
+    "loanUntil": "YYYY-MM-DD|null",
+    "status": "official|pending_registration|rumour|cancelled",
+    "announcedAt": "ISO-8601|null",
+    "effectiveDate": "YYYY-MM-DD|null",
+    "sourceUrl": "string",
+    "verifiedAt": "ISO-8601|null"
+  },
+  "transfers": [],
+  "note": "No 2026/27 transfer has been fabricated. Add a record only after reliable confirmation."
+}
