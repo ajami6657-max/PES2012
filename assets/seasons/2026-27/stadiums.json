@@ -1,0 +1,100 @@
+{
+  "season": "2026-27",
+  "assetPolicy": "Use original or properly licensed 3D meshes and textures. Club crests, sponsor boards, and exact branded stadium scans require permission.",
+  "target": {
+    "platform": "Android",
+    "api": 36,
+    "architecture": "arm64-v8a",
+    "gpu": "Mali",
+    "renderer": "Vulkan when available; OpenGL ES fallback",
+    "qualityPreset": "adaptive"
+  },
+  "visualStandard": {
+    "style": "2027-era modern football stadium presentation",
+    "features": [
+      "high-detail stands with multiple seating tiers",
+      "roof trusses and canopy",
+      "LED perimeter boards with generic replaceable textures",
+      "large scoreboard",
+      "floodlights",
+      "tunnel and benches",
+      "crowd instancing with low-poly LODs",
+      "day-evening-night lighting presets"
+    ],
+    "optimization": [
+      "LOD0 near camera, LOD1 mid-distance, LOD2 far stands",
+      "instanced crowd and seats",
+      "4K source textures downscaled to 1K/512 on mobile",
+      "baked ambient occlusion",
+      "adaptive shadow resolution",
+      "target 30 FPS on Galaxy A53"
+    ]
+  },
+  "stadiums": [
+    {
+      "id": "iran_modern_bowl",
+      "name": "ورزشگاه مدرن ایرانی",
+      "region": "Iran",
+      "capacityClass": "45000-60000",
+      "modelStatus": "design-spec-only",
+      "style": "oval concrete bowl, roof canopy, blue-green seating, modern LED ribbon"
+    },
+    {
+      "id": "azadi_modernized",
+      "name": "آزادی - نسخه بازطراحی‌شده",
+      "region": "Iran",
+      "capacityClass": "60000-plus",
+      "modelStatus": "requires-verified-reference-and-license",
+      "style": "large oval bowl, updated stands, roof and lighting concept"
+    },
+    {
+      "id": "imam_reza",
+      "name": "امام رضا",
+      "region": "Iran",
+      "capacityClass": "30000-40000",
+      "modelStatus": "requires-verified-reference-and-license",
+      "style": "enclosed modern bowl, continuous roof, compact stands"
+    },
+    {
+      "id": "bernabeu_2027_inspired",
+      "name": "استادیوم مدرن با سقف جمع‌شونده",
+      "region": "Europe",
+      "capacityClass": "70000-85000",
+      "modelStatus": "original-inspired-design-not-exact-replica",
+      "style": "metallic louver facade, retractable roof, 360-degree LED screen"
+    },
+    {
+      "id": "allianz_inspired",
+      "name": "استادیوم با نمای نورپردازی‌شونده",
+      "region": "Europe",
+      "capacityClass": "65000-75000",
+      "modelStatus": "original-inspired-design-not-exact-replica",
+      "style": "illuminated panel facade, steep seating tiers, roof canopy"
+    },
+    {
+      "id": "english_classic_modern",
+      "name": "استادیوم کلاسیک انگلیسی مدرن",
+      "region": "Europe",
+      "capacityClass": "50000-65000",
+      "modelStatus": "original-generic-design",
+      "style": "four-sided stands, close pitch, steel roof trusses"
+    },
+    {
+      "id": "asian_elite_arena",
+      "name": "ورزشگاه نخبگان آسیا",
+      "region": "Asia",
+      "capacityClass": "40000-60000",
+      "modelStatus": "original-generic-design",
+      "style": "large canopy, corner LED screens, wide concourses"
+    },
+    {
+      "id": "saudi_future_arena",
+      "name": "ورزشگاه آینده خاورمیانه",
+      "region": "Middle East",
+      "capacityClass": "60000-80000",
+      "modelStatus": "original-generic-design",
+      "style": "shaded roof, 360-degree digital ribbon, night facade lighting"
+    }
+  ],
+  "note": "The 2027 season stadium list and exact venue configurations must be verified club-by-club. This catalog defines visual targets; it does not claim that final 3D meshes are already included."
+}
