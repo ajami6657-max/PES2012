@@ -223,11 +223,277 @@
         }
       ],
       "sourceUrl": "https://www.the-afc.com/en/more/afc_competitions.html/news/202627-line-ups-confirmed-for-afc-men%E2%80%99s-club-competitions"
+    },
+    {
+      "id": "eng_premier_league",
+      "name": "Premier League",
+      "country": "ENG",
+      "countryName": "England",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
+    },
+    {
+      "id": "esp_la_liga",
+      "name": "LaLiga",
+      "country": "ESP",
+      "countryName": "Spain",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
+    },
+    {
+      "id": "ger_bundesliga",
+      "name": "Bundesliga",
+      "country": "DEU",
+      "countryName": "Germany",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
+    },
+    {
+      "id": "ita_serie_a",
+      "name": "Serie A",
+      "country": "ITA",
+      "countryName": "Italy",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
+    },
+    {
+      "id": "fra_ligue_1",
+      "name": "Ligue 1",
+      "country": "FRA",
+      "countryName": "France",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
+    },
+    {
+      "id": "ned_eredivisie",
+      "name": "Eredivisie",
+      "country": "NLD",
+      "countryName": "Netherlands",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
+    },
+    {
+      "id": "por_primeira_liga",
+      "name": "Primeira Liga",
+      "country": "PRT",
+      "countryName": "Portugal",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
+    },
+    {
+      "id": "tur_super_lig",
+      "name": "Süper Lig",
+      "country": "TUR",
+      "countryName": "Türkiye",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
+    },
+    {
+      "id": "ksa_pro_league",
+      "name": "Saudi Pro League",
+      "country": "SAU",
+      "countryName": "Saudi Arabia",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
+    },
+    {
+      "id": "usa_mls",
+      "name": "Major League Soccer",
+      "country": "USA",
+      "countryName": "United States",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
+    },
+    {
+      "id": "bra_serie_a",
+      "name": "Campeonato Brasileiro Série A",
+      "country": "BRA",
+      "countryName": "Brazil",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
+    },
+    {
+      "id": "arg_primera",
+      "name": "Argentine Primera División",
+      "country": "ARG",
+      "countryName": "Argentina",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
+    },
+    {
+      "id": "jpn_j1",
+      "name": "J1 League",
+      "country": "JPN",
+      "countryName": "Japan",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
+    },
+    {
+      "id": "kor_k_league_1",
+      "name": "K League 1",
+      "country": "KOR",
+      "countryName": "South Korea",
+      "season": "2026/27",
+      "status": "competition-configured-club-list-pending-official-verification",
+      "format": {
+        "type": "round-robin",
+        "points": {
+          "win": 3,
+          "draw": 1,
+          "loss": 0
+        }
+      },
+      "teams": [],
+      "sourcePolicy": "Populate 2026/27 clubs and player rosters only after official league confirmation."
     }
   ],
   "contentPolicy": {
     "clubAndPlayerNames": "Factual data only; verify before release.",
     "logosAndKits": "Use licensed/user-provided assets or original non-infringing designs.",
     "gameAssets": "Do not include proprietary PES 2012 assets."
+  },
+  "faceAssets": {
+    "schemaVersion": 1,
+    "policy": "Real-player likenesses require properly licensed or user-provided image assets. Never substitute AI-generated faces and label them as real.",
+    "directory": "assets/faces/2026-27/",
+    "imageFields": [
+      "playerId",
+      "imagePath",
+      "sourceUrl",
+      "license",
+      "verifiedAt"
+    ],
+    "status": "awaiting-licensed-player-face-assets",
+    "fallback": "Use neutral generic silhouette until a verified face image is available."
   }
 }
