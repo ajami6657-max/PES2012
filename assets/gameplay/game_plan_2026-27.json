@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "feature": "PES 2013-inspired Game Plan",
+  "status": "design-and-data-specification",
+  "description": "A clean-room tactical lineup system for the 2026/27 season. The data format is defined here; interactive formation editing and match-engine integration are not yet implemented.",
+  "defaults": {
+    "formation": "4-2-3-1",
+    "startingPlayers": 11,
+    "benchSlots": 9,
+    "matchSubstitutionLimit": 5,
+    "captain": null,
+    "penaltyTaker": null,
+    "freeKickTaker": null,
+    "cornerTakerLeft": null,
+    "cornerTakerRight": null
+  },
+  "formations": [
+    {"id":"4-3-3","name":"4-3-3","positions":["GK","LB","LCB","RCB","RB","DMF","LCMF","RCMF","LWF","CF","RWF"]},
+    {"id":"4-4-2","name":"4-4-2","positions":["GK","LB","LCB","RCB","RB","LMF","LCMF","RCMF","RMF","LCF","RCF"]},
+    {"id":"4-2-3-1","name":"4-2-3-1","positions":["GK","LB","LCB","RCB","RB","LDMF","RDMF","LAMF","AMF","RAMF","CF"]},
+    {"id":"4-1-2-3","name":"4-1-2-3","positions":["GK","LB","LCB","RCB","RB","DMF","LCMF","RCMF","LWF","CF","RWF"]},
+    {"id":"4-3-1-2","name":"4-3-1-2","positions":["GK","LB","LCB","RCB","RB","LCMF","DMF","RCMF","AMF","LCF","RCF"]},
+    {"id":"3-5-2","name":"3-5-2","positions":["GK","LCB","CB","RCB","LWB","LCMF","DMF","RCMF","RWB","LCF","RCF"]},
+    {"id":"3-4-3","name":"3-4-3","positions":["GK","LCB","CB","RCB","LMF","LCMF","RCMF","RMF","LWF","CF","RWF"]},
+    {"id":"4-5-1","name":"4-5-1","positions":["GK","LB","LCB","RCB","RB","LMF","LCMF","DMF","RCMF","RMF","CF"]},
+    {"id":"5-3-2","name":"5-3-2","positions":["GK","LWB","LCB","CB","RCB","RWB","LCMF","DMF","RCMF","LCF","RCF"]},
+    {"id":"4-2-2-2","name":"4-2-2-2","positions":["GK","LB","LCB","RCB","RB","LDMF","RDMF","LAMF","RAMF","LCF","RCF"]}
+  ],
+  "tacticalPresets": [
+    {"id":"possession","name":"Possession","buildUp":"short-passing","attackingWidth":55,"supportRange":35,"defensiveLine":55,"pressing":"medium"},
+    {"id":"quickCounter","name":"Quick Counter","buildUp":"direct","attackingWidth":60,"supportRange":70,"defensiveLine":65,"pressing":"high"},
+    {"id":"widePlay","name":"Wide Play","buildUp":"mixed","attackingWidth":90,"supportRange":55,"defensiveLine":50,"pressing":"medium"},
+    {"id":"longBall","name":"Long Ball","buildUp":"long-pass","attackingWidth":65,"supportRange":75,"defensiveLine":40,"pressing":"low"},
+    {"id":"highPress","name":"High Press","buildUp":"mixed","attackingWidth":60,"supportRange":45,"defensiveLine":85,"pressing":"very-high"},
+    {"id":"lowBlock","name":"Low Block","buildUp":"counter","attackingWidth":45,"supportRange":65,"defensiveLine":25,"pressing":"low"}
+  ],
+  "playerInstructions": {
+    "attack": ["stay-wide","false-nine","target-man","get-in-behind","自由-roam"],
+    "defence": ["track-back","hold-position","aggressive-press","cover-centre","cover-wing"],
+    "roles": ["captain","penalty-taker","left-corner","right-corner","direct-free-kick","indirect-free-kick"]
+  },
+  "gamePlanBehavior": {
+    "dragAndDropPlayers": true,
+    "swapPlayers": true,
+    "autoPositionByRole": true,
+    "saveMultipleGamePlans": true,
+    "liveTacticalChanges": true,
+    "presets": ["attacking","balanced","defensive"],
+    "squadRules": "Starting XI and bench are selected from the current verified 2026/27 club roster. Do not invent player records.",
+    "playerDataSource": "assets/seasons/2026-27/competitions.json"
+  },
+  "uiRequirements": [
+    "Top-down pitch with draggable player markers and shirt numbers",
+    "Formation selector and tactical preset selector",
+    "Starting XI, substitutes and reserve list",
+    "Player role and individual instruction editor",
+    "Captain and set-piece taker assignment",
+    "Save and load multiple plans per team",
+    "Clear unavailable-player and out-of-position indicators"
+  ],
+  "assetPolicy": "Use original UI and licensed or user-authorized team/player assets. This specification does not include Konami code, proprietary PES assets, or unlicensed player portraits."
+}
