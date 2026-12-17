@@ -29,3 +29,68 @@ jobs:
           name: PES2012-Android16-arm64-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build emulator-compatible screenshot APK
+        run: gradle :app:assembleDebug -PscreenshotEmulator=true
+      - name: Capture real app screens in Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          script: |
+            adb install app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -n com.ajami.pes2012/.MainActivity
+            adb shell sleep 3
+            mkdir -p screenshots
+            adb exec-out screencap -p > screenshots/01-home-menu.png
+            python3 - <<'PY'
+            import subprocess, time, xml.etree.ElementTree as ET, re
+            def sh(*args):
+                return subprocess.run(args, check=True, capture_output=True, text=True).stdout
+            def tap_text(needle):
+                for _ in range(8):
+                    sh("adb","shell","uiautomator","dump","/sdcard/window.xml")
+                    sh("adb","pull","/sdcard/window.xml","/tmp/window.xml")
+                    root=ET.parse("/tmp/window.xml").getroot()
+                    for node in root.iter("node"):
+                        if needle in node.attrib.get("text","") or needle in node.attrib.get("content-desc",""):
+                            bounds=node.attrib.get("bounds","")
+                            nums=list(map(int,re.findall(r"-?\\d+",bounds)))
+                            if len(nums)==4:
+                                sh("adb","shell","input","tap",str((nums[0]+nums[2])//2),str((nums[1]+nums[3])//2))
+                                time.sleep(2)
+                                return True
+                    time.sleep(1)
+                return False
+            if tap_text("Game Plan"):
+                sh("adb","exec-out","screencap","-p") if False else None
+                with open("screenshots/02-game-plan.png","wb") as f:
+                    f.write(subprocess.run(["adb","exec-out","screencap","-p"],check=True,capture_output=True).stdout)
+                tap_text("بستن")
+            if tap_text("مسابقه آزمایشی"):
+                with open("screenshots/03-match-prototype.png","wb") as f:
+                    f.write(subprocess.run(["adb","exec-out","screencap","-p"],check=True,capture_output=True).stdout)
+            PY
+      - name: Upload real emulator screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: PES2012-real-emulator-screenshots
+          path: screenshots/*.png
+          if-no-files-found: error
