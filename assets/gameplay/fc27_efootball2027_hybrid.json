@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "feature": "Hybrid football gameplay",
+  "season": "2026/27",
+  "status": "design_specification_not_implemented",
+  "legalApproach": "clean-room original implementation; inspiration only, no proprietary code, assets, animations, audio, UI artwork, or extracted game data",
+  "designPillars": {
+    "classicCore": {
+      "inspiration": "PES 2013",
+      "goals": ["responsive player input", "fast readable match flow", "manual passing and shooting", "formation-first Game Plan"]
+    },
+    "presentationAndCareer": {
+      "inspiration": "EA SPORTS FC series",
+      "goals": ["broadcast presentation", "cinematic but skippable match intro", "career and season management framework", "player progression framework", "stadium atmosphere and crowd variation"]
+    },
+    "ballAndTactics": {
+      "inspiration": "eFootball series",
+      "goals": ["contextual close ball control", "directional dribbling", "manual pass direction and power", "through-ball and lofted-pass controls", "team playstyle presets", "individual player instructions"]
+    }
+  },
+  "matchSystems": {
+    "movement": ["acceleration", "deceleration", "turning inertia", "stamina", "body balance"],
+    "ball": ["velocity", "spin", "friction", "bounce", "player collision", "post and crossbar collision"],
+    "attack": ["short pass", "through pass", "lofted pass", "one-two", "cross", "placed shot", "power shot", "chip shot"],
+    "defence": ["manual pressure", "containment", "standing tackle", "sliding tackle", "interception", "defensive line control"],
+    "teamPlaystyles": ["possession", "quick counter", "wide play", "long ball", "high press", "low block"],
+    "matchOfficials": ["foul detection", "offside", "advantage", "penalty review", "goal review", "VAR replay framework"],
+    "substitutions": {"benchSlots": 9, "matchLimit": 5, "liveChanges": true}
+  },
+  "modes": [
+    {"id": "exhibition", "status": "planned"},
+    {"id": "league_season", "status": "planned"},
+    {"id": "cup", "status": "planned"},
+    {"id": "career_manager", "status": "planned"},
+    {"id": "player_development", "status": "planned"},
+    {"id": "training", "status": "planned"}
+  ],
+  "visualTargets": {
+    "players": "original or properly licensed 3D models; realistic proportions and facial likeness only with authorized references",
+    "stadiums": "original or licensed 3D stadium models",
+    "broadcast": ["scoreboard", "substitution overlay", "replay camera", "match statistics"],
+    "device": {"model": "Samsung Galaxy A53 SM-A536E", "soc": "Exynos 1280", "gpu": "Mali", "abi": "arm64-v8a"},
+    "rendering": "Vulkan when supported, OpenGL ES fallback",
+    "performanceTarget": "adaptive quality targeting stable 30 FPS; must be measured on physical device"
+  },
+  "implementationRoadmap": [
+    "integrate team playstyle and individual instruction data into Game Plan",
+    "build deterministic player movement and ball physics",
+    "implement passing, shooting, dribbling and defending controls",
+    "add goalkeeper and match rules",
+    "add substitutions, bench and tactical changes during matches",
+    "build original 3D player and stadium rendering",
+    "add broadcast presentation, replays and VAR",
+    "add season and manager modes",
+    "profile and verify on Exynos 1280 Mali hardware"
+  ],
+  "accuracyAndLegalNotes": [
+    "This is a development specification, not proof that the listed features are implemented.",
+    "Do not claim integration is complete until source code, assets, tests and a playable build demonstrate it.",
+    "Do not copy or extract proprietary EA SPORTS FC or eFootball code, models, animations, audio, logos, kits, or UI.",
+    "Use original or appropriately licensed assets and verified 2026/27 roster data."
+  ]
+}
