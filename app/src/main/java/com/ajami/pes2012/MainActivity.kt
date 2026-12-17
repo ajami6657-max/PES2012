@@ -63,7 +63,6 @@ class MainActivity : Activity() {
         addMenuButton(root, "چهره بازیکنان واقعی", null) { showPlayerFaces() }
         addMenuButton(root, "سیستم VAR", null) { showVarSystem() }
         addMenuButton(root, "مربیان کنار زمین", null) { showCoaches() }
-        addMenuButton(root, "Game Plan | ترکیب ۲۰۲۷", null) { showGamePlan() }
         addMenuButton(root, "مسابقه آزمایشی", null) { showMatchPrototype() }
         addMenuButton(root, "لیگ قهرمانان آسیا ۲", "نماینده ثبت‌شده ایران: گل‌گهر سیرجان")
 
