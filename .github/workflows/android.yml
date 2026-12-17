@@ -32,6 +32,7 @@ jobs:
 
   screenshots:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -79,11 +80,10 @@ jobs:
                                 return True
                     time.sleep(1)
                 return False
-            if tap_text("Game Plan"):
-                sh("adb","exec-out","screencap","-p") if False else None
-                with open("screenshots/02-game-plan.png","wb") as f:
+            if tap_text("AFC Champions League Elite"):
+                with open("screenshots/02-afc-elite.png","wb") as f:
                     f.write(subprocess.run(["adb","exec-out","screencap","-p"],check=True,capture_output=True).stdout)
-                tap_text("بستن")
+                tap_text("باشه")
             if tap_text("مسابقه آزمایشی"):
                 with open("screenshots/03-match-prototype.png","wb") as f:
                     f.write(subprocess.run(["adb","exec-out","screencap","-p"],check=True,capture_output=True).stdout)
