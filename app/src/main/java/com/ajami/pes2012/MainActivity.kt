@@ -8,6 +8,9 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ImageView
+import android.graphics.BitmapFactory
+import android.util.Base64
 import android.widget.TextView
 import android.widget.Toast
 
@@ -15,6 +18,7 @@ class MainActivity : Activity() {
     private external fun nativeBuildInfo(): String
 
     companion object {
+        private const val AFC_LOGO_BASE64 = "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"
         init { System.loadLibrary("pes2012_native") }
     }
 
@@ -48,15 +52,13 @@ class MainActivity : Activity() {
 
         addMenuButton(root, "لیگ برتر ایران", "لیگ برتر خلیج فارس\n۱۸ تیم | فصل ۲۰۲۶–۲۰۲۷")
         addMenuButton(root, "جام حذفی ایران", "جام حذفی ایران\nفهرست تیم‌ها پس از اعلام رسمی تکمیل می‌شود.")
-        addMenuButton(root, "لیگ نخبگان آسیا", null) {
-            showAfcElite()
-        }
         addMenuButton(root, "لیگ‌های معتبر جهان ۲۰۲۷", null) {
             showWorldLeagues()
         }
         addMenuButton(root, "نقل‌وانتقالات ۲۰۲۷", null) {
             showTransfers()
         }
+        addImageMenuItem(root, "AFC Champions League Elite") { showAfcElite() }
         addMenuButton(root, "ورزشگاه‌های مدرن ۲۰۲۷", null) {
             showStadiums()
         }
@@ -75,6 +77,22 @@ class MainActivity : Activity() {
         }
         root.addView(status)
         setContentView(root)
+    }
+
+    private fun addImageMenuItem(parent: LinearLayout, label: String, action: () -> Unit) {
+        val bytes = Base64.decode(AFC_LOGO_BASE64, Base64.DEFAULT)
+        val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+        val image = ImageView(this).apply {
+            setImageBitmap(bitmap)
+            contentDescription = label
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setPadding(8, 8, 8, 8)
+            setBackgroundColor(Color.WHITE)
+            setOnClickListener { action() }
+        }
+        parent.addView(image, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, 190
+        ).apply { bottomMargin = 8 })
     }
 
     private fun addMenuButton(
