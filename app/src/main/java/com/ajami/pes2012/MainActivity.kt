@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 
 class MainActivity : Activity() {
     private external fun nativeBuildInfo(): String
@@ -111,10 +112,11 @@ class MainActivity : Activity() {
         val formations = arrayOf("4-3-3", "4-4-2", "4-2-3-1", "4-1-2-3", "4-3-1-2", "3-5-2", "3-4-3", "4-5-1", "5-3-2", "4-2-2-2")
         val tactics = arrayOf("متعادل", "مالکیت توپ", "ضدحمله سریع", "بازی از جناحین", "پرس شدید", "دفاع فشرده")
         val positions = arrayOf("دروازه‌بان", "مدافع چپ", "مدافع میانی", "مدافع میانی", "مدافع راست", "هافبک دفاعی", "هافبک میانی", "هافبک میانی", "وینگر چپ", "مهاجم", "وینگر راست")
-        var formationIndex = 2
-        var tacticIndex = 0
-        var captain = "انتخاب نشده"
-        var penalty = "انتخاب نشده"
+        val prefs = getSharedPreferences("game_plan_2027", MODE_PRIVATE)
+        var formationIndex = formations.indexOf(prefs.getString("formation", "4-2-3-1")).coerceAtLeast(0)
+        var tacticIndex = prefs.getInt("tactic", 0).coerceIn(tactics.indices)
+        var captain = prefs.getString("captain", "انتخاب نشده") ?: "انتخاب نشده"
+        var penalty = prefs.getString("penalty", "انتخاب نشده") ?: "انتخاب نشده"
         val summary = TextView(this).apply {
             setTextColor(Color.WHITE)
             textSize = 15f
@@ -122,6 +124,8 @@ class MainActivity : Activity() {
             text = "فصل ۲۰۲۶/۲۷ • ترکیب اصلی: ۱۱ بازیکن\nآرایش: ${formations[formationIndex]}\nتاکتیک: ${tactics[tacticIndex]}"
         }
         val board = GamePlanBoardView(this)
+        board.setFormation(formations[formationIndex])
+        board.restorePositions(prefs.getString("positions", null))
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(20, 12, 20, 8)
@@ -160,12 +164,26 @@ class MainActivity : Activity() {
             textSize = 13f
         }
         panel.addView(rosterNote)
-        AlertDialog.Builder(this)
+        val dialog = AlertDialog.Builder(this)
             .setTitle("Game Plan | فصل ۲۰۲۶/۲۷")
             .setView(panel)
             .setPositiveButton("ذخیره تنظیمات", null)
             .setNegativeButton("بستن", null)
-            .show()
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                prefs.edit()
+                    .putString("formation", formations[formationIndex])
+                    .putInt("tactic", tacticIndex)
+                    .putString("captain", captain)
+                    .putString("penalty", penalty)
+                    .putString("positions", board.positionsString())
+                    .apply()
+                Toast.makeText(this, "ترکیب و تاکتیک ذخیره شد", Toast.LENGTH_SHORT).show()
+                dialog.dismiss()
+            }
+        }
+        dialog.show()
     }
 
     private fun showMatchPrototype() {
@@ -347,6 +365,20 @@ private class GamePlanBoardView(context: android.content.Context) : android.view
     private var selected = -1
     private val radius get() = (width.coerceAtMost(height)*.045f).coerceAtLeast(18f)
     init { setFormation("4-2-3-1") }
+    fun positionsString(): String = points.joinToString(";") { p -> p[0].toString() + "," + p[1].toString() }
+    fun restorePositions(value: String?) {
+        if (value.isNullOrBlank()) return
+        val parsed = value.split(";")
+        if (parsed.size != points.size) return
+        parsed.forEachIndexed { index, pair ->
+            val xy = pair.split(",")
+            if (xy.size == 2) {
+                val x = xy[0].toFloatOrNull(); val y = xy[1].toFloatOrNull()
+                if (x != null && y != null) { points[index][0] = x.coerceIn(.06f,.94f); points[index][1] = y.coerceIn(.06f,.94f) }
+            }
+        }
+        invalidate()
+    }
     fun setFormation(value:String) {
         val p = when(value) {
             "4-3-3" -> arrayOf(floatArrayOf(.5f,.91f),floatArrayOf(.18f,.72f),floatArrayOf(.39f,.72f),floatArrayOf(.61f,.72f),floatArrayOf(.82f,.72f),floatArrayOf(.5f,.52f),floatArrayOf(.3f,.39f),floatArrayOf(.7f,.39f),floatArrayOf(.15f,.17f),floatArrayOf(.5f,.12f),floatArrayOf(.85f,.17f))
