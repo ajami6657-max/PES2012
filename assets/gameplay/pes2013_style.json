@@ -1,0 +1,47 @@
+{
+  "profile": "pes2013-inspired-clean-room",
+  "status": "design_specification_not_implemented",
+  "reference": "PES 2013 gameplay feel",
+  "principles": {
+    "playerResponsiveness": "high",
+    "ballControl": "contextual close control with momentum",
+    "dribbling": ["directional carry", "quick touch", "sprint dribble", "skill-move framework"],
+    "passing": ["short pass", "through pass", "lofted pass", "one-two framework", "manual direction and power"],
+    "shooting": ["normal shot", "power shot", "placed shot", "chip shot", "context-sensitive power"],
+    "defending": ["manual pressure", "containment", "standing tackle", "sliding tackle", "interception"],
+    "goalkeeper": ["positioning", "catch", "parry", "one-on-one response"],
+    "matchFlow": ["fouls", "advantage", "offside", "throw-in", "corner", "goal kick", "free kick", "penalty", "substitutions"],
+    "camera": "broadcast-style sideline camera with adjustable zoom, height and tracking",
+    "touchControls": ["virtual movement stick", "pass", "through pass", "shoot", "sprint", "switch player", "tackle", "pressure"]
+  },
+  "physicsTargets": {
+    "ball": ["velocity", "spin", "friction", "bounce", "collision"],
+    "players": ["acceleration", "deceleration", "turning inertia", "body collision", "stamina"],
+    "simulation": "fixed timestep with interpolated rendering"
+  },
+  "aiTargets": ["team shape", "support runs", "defensive line", "pressing triggers", "keeper decision making"],
+  "deviceTargets": {
+    "primary": "Samsung Galaxy A53 SM-A536E",
+    "soc": "Exynos 1280",
+    "gpu": "Mali",
+    "abi": "arm64-v8a",
+    "rendering": "Vulkan when available, OpenGL ES fallback",
+    "performanceGoal": "stable 30 FPS adaptive quality"
+  },
+  "implementationOrder": [
+    "3D pitch and broadcast camera",
+    "player movement and ball physics",
+    "pass and shoot mechanics",
+    "dribbling and defensive controls",
+    "goalkeeper and match rules",
+    "team AI and tactics",
+    "touch UI and settings",
+    "replay and VAR integration"
+  ],
+  "legalAndAccuracyNotes": [
+    "This file is a gameplay design target, not an implemented engine.",
+    "Do not copy proprietary code, animation data, audio, or assets.",
+    "Use only licensed or user-authorized team, player, face, kit and stadium assets.",
+    "Do not describe the game as complete or tested on Galaxy A53 until verified."
+  ]
+}
