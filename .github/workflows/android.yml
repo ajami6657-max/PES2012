@@ -72,7 +72,7 @@ jobs:
                     for node in root.iter("node"):
                         if needle in node.attrib.get("text","") or needle in node.attrib.get("content-desc",""):
                             bounds=node.attrib.get("bounds","")
-                            nums=list(map(int,re.findall(r"-?\\d+",bounds)))
+                            nums=list(map(int,re.findall(r"-?\d+",bounds)))
                             if len(nums)==4:
                                 sh("adb","shell","input","tap",str((nums[0]+nums[2])//2),str((nums[1]+nums[3])//2))
                                 time.sleep(2)
