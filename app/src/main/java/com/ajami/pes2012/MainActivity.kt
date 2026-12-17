@@ -59,6 +59,10 @@ class MainActivity : Activity() {
         addMenuButton(root, "ورزشگاه‌های مدرن ۲۰۲۷", null) {
             showStadiums()
         }
+        addMenuButton(root, "چهره بازیکنان واقعی", null) { showPlayerFaces() }
+        addMenuButton(root, "سیستم VAR", null) { showVarSystem() }
+        addMenuButton(root, "مربیان کنار زمین", null) { showCoaches() }
+        addMenuButton(root, "مسابقه آزمایشی", null) { showMatchPrototype() }
         addMenuButton(root, "لیگ قهرمانان آسیا ۲", "نماینده ثبت‌شده ایران: گل‌گهر سیرجان")
 
         val status = TextView(this).apply {
@@ -101,6 +105,43 @@ class MainActivity : Activity() {
     }
 
 
+
+    private fun showMatchPrototype() {
+        val screen = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(16, 16, 16, 16)
+            setBackgroundColor(Color.rgb(12, 35, 29))
+        }
+        val pitch = MatchPitchView(this)
+        screen.addView(pitch, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
+        ))
+        val controls = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+        }
+        val pass = Button(this).apply {
+            text = "پاس"
+            setOnClickListener { pitch.kick(0.055f) }
+        }
+        val shot = Button(this).apply {
+            text = "شوت"
+            setOnClickListener { pitch.kick(0.13f) }
+        }
+        val reset = Button(this).apply {
+            text = "شروع مجدد"
+            setOnClickListener { pitch.resetBall() }
+        }
+        controls.addView(pass, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        controls.addView(shot, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        controls.addView(reset, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        screen.addView(controls)
+        AlertDialog.Builder(this)
+            .setTitle("نمونه اولیه مسابقه")
+            .setView(screen)
+            .setPositiveButton("بستن", null)
+            .show()
+    }
 
     private fun showStadiums() {
         AlertDialog.Builder(this)
@@ -225,5 +266,95 @@ class MainActivity : Activity() {
             )
             .setPositiveButton("باشه", null)
             .show()
+    }
+}
+
+
+/**
+ * Lightweight 2D match-play prototype. This is not the final 3D renderer.
+ * Tap the pitch to move the ball; use Pass and Shot to test ball movement.
+ */
+private class MatchPitchView(context: android.content.Context) : android.view.View(context) {
+    private val grass = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.rgb(35, 115, 65)
+    }
+    private val line = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.WHITE
+        style = android.graphics.Paint.Style.STROKE
+        strokeWidth = 3f
+    }
+    private val home = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.rgb(245, 245, 245)
+    }
+    private val away = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.rgb(220, 55, 55)
+    }
+    private val ballPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.YELLOW
+    }
+    private var ballX = 0.5f
+    private var ballY = 0.5f
+    private var targetX = 0.5f
+    private var targetY = 0.5f
+
+    fun kick(power: Float) {
+        targetX = (ballX + power).coerceIn(0.04f, 0.96f)
+        targetY = (ballY + (if (ballY < 0.5f) power * 0.35f else -power * 0.35f))
+            .coerceIn(0.06f, 0.94f)
+        invalidate()
+    }
+
+    fun resetBall() {
+        ballX = 0.5f
+        ballY = 0.5f
+        targetX = ballX
+        targetY = ballY
+        invalidate()
+    }
+
+    override fun onDraw(canvas: android.graphics.Canvas) {
+        super.onDraw(canvas)
+        val w = width.toFloat()
+        val h = height.toFloat()
+        if (w <= 0f || h <= 0f) return
+        canvas.drawRect(0f, 0f, w, h, grass)
+        canvas.drawRect(w * 0.04f, h * 0.05f, w * 0.96f, h * 0.95f, line)
+        canvas.drawLine(w * 0.5f, h * 0.05f, w * 0.5f, h * 0.95f, line)
+        canvas.drawCircle(w * 0.5f, h * 0.5f, h * 0.12f, line)
+        canvas.drawRect(w * 0.04f, h * 0.30f, w * 0.18f, h * 0.70f, line)
+        canvas.drawRect(w * 0.82f, h * 0.30f, w * 0.96f, h * 0.70f, line)
+        val homePlayers = arrayOf(
+            floatArrayOf(.12f,.25f), floatArrayOf(.12f,.5f), floatArrayOf(.12f,.75f),
+            floatArrayOf(.30f,.18f), floatArrayOf(.30f,.38f), floatArrayOf(.30f,.62f),
+            floatArrayOf(.30f,.82f), floatArrayOf(.43f,.35f), floatArrayOf(.43f,.65f),
+            floatArrayOf(.47f,.46f), floatArrayOf(.47f,.54f)
+        )
+        val awayPlayers = arrayOf(
+            floatArrayOf(.88f,.25f), floatArrayOf(.88f,.5f), floatArrayOf(.88f,.75f),
+            floatArrayOf(.70f,.18f), floatArrayOf(.70f,.38f), floatArrayOf(.70f,.62f),
+            floatArrayOf(.70f,.82f), floatArrayOf(.57f,.35f), floatArrayOf(.57f,.65f),
+            floatArrayOf(.53f,.46f), floatArrayOf(.53f,.54f)
+        )
+        val radius = (w.coerceAtMost(h) * 0.018f).coerceAtLeast(6f)
+        homePlayers.forEach { canvas.drawCircle(w * it[0], h * it[1], radius, home) }
+        awayPlayers.forEach { canvas.drawCircle(w * it[0], h * it[1], radius, away) }
+        ballX += (targetX - ballX) * 0.12f
+        ballY += (targetY - ballY) * 0.12f
+        canvas.drawCircle(w * ballX, h * ballY, radius * 0.48f, ballPaint)
+        if (kotlin.math.abs(targetX - ballX) > 0.002f ||
+            kotlin.math.abs(targetY - ballY) > 0.002f) {
+            postInvalidateDelayed(16)
+        }
+    }
+
+    override fun onTouchEvent(event: android.view.MotionEvent): Boolean {
+        if (event.action == android.view.MotionEvent.ACTION_DOWN ||
+            event.action == android.view.MotionEvent.ACTION_MOVE) {
+            targetX = (event.x / width.coerceAtLeast(1)).coerceIn(0.04f, 0.96f)
+            targetY = (event.y / height.coerceAtLeast(1)).coerceIn(0.06f, 0.94f)
+            invalidate()
+            return true
+        }
+        return true
     }
 }
