@@ -121,11 +121,13 @@ class MainActivity : Activity() {
             setPadding(12, 12, 12, 12)
             text = "فصل ۲۰۲۶/۲۷ • ترکیب اصلی: ۱۱ بازیکن\nآرایش: ${formations[formationIndex]}\nتاکتیک: ${tactics[tacticIndex]}"
         }
+        val board = GamePlanBoardView(this)
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(20, 12, 20, 8)
             setBackgroundColor(Color.rgb(12, 35, 29))
             addView(summary)
+            addView(board, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 360))
         }
         fun refresh() {
             summary.text = "فصل ۲۰۲۶/۲۷ • ترکیب اصلی: ۱۱ بازیکن\nآرایش: ${formations[formationIndex]}\nتاکتیک: ${tactics[tacticIndex]}\nکاپیتان: $captain • پنالتی‌زن: $penalty"
@@ -148,7 +150,7 @@ class MainActivity : Activity() {
             }
             panel.addView(b)
         }
-        choiceButton("انتخاب آرایش", formations, { formationIndex }, { formationIndex = it })
+        choiceButton("انتخاب آرایش", formations, { formationIndex }, { formationIndex = it; board.setFormation(formations[it]) })
         choiceButton("تاکتیک تیم", tactics, { tacticIndex }, { tacticIndex = it })
         choiceButton("تعیین کاپیتان", arrayOf("بازیکن ۱ تا ۱۱"), { 0 }) { captain = "بازیکن منتخب (نیازمند فهرست واقعی)" }
         choiceButton("تعیین پنالتی‌زن", arrayOf("بازیکن ۱ تا ۱۱"), { 0 }) { penalty = "بازیکن منتخب (نیازمند فهرست واقعی)" }
@@ -334,6 +336,45 @@ class MainActivity : Activity() {
  * Lightweight 2D match-play prototype. This is not the final 3D renderer.
  * Tap the pitch to move the ball; use Pass and Shot to test ball movement.
  */
+
+/** Draggable 11-player tactical formation board. */
+private class GamePlanBoardView(context: android.content.Context) : android.view.View(context) {
+    private val pitch = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(32,112,62) }
+    private val lines = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color=Color.WHITE; style=android.graphics.Paint.Style.STROKE; strokeWidth=2.5f }
+    private val marker = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color=Color.WHITE }
+    private val number = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color=Color.BLACK; textAlign=android.graphics.Paint.Align.CENTER; textSize=23f; isFakeBoldText=true }
+    private val points = Array(11) { FloatArray(2) }
+    private var selected = -1
+    private val radius get() = (width.coerceAtMost(height)*.045f).coerceAtLeast(18f)
+    init { setFormation("4-2-3-1") }
+    fun setFormation(value:String) {
+        val p = when(value) {
+            "4-3-3" -> arrayOf(floatArrayOf(.5f,.91f),floatArrayOf(.18f,.72f),floatArrayOf(.39f,.72f),floatArrayOf(.61f,.72f),floatArrayOf(.82f,.72f),floatArrayOf(.5f,.52f),floatArrayOf(.3f,.39f),floatArrayOf(.7f,.39f),floatArrayOf(.15f,.17f),floatArrayOf(.5f,.12f),floatArrayOf(.85f,.17f))
+            "4-4-2" -> arrayOf(floatArrayOf(.5f,.91f),floatArrayOf(.18f,.72f),floatArrayOf(.39f,.72f),floatArrayOf(.61f,.72f),floatArrayOf(.82f,.72f),floatArrayOf(.15f,.48f),floatArrayOf(.39f,.48f),floatArrayOf(.61f,.48f),floatArrayOf(.85f,.48f),floatArrayOf(.35f,.16f),floatArrayOf(.65f,.16f))
+            "3-5-2" -> arrayOf(floatArrayOf(.5f,.91f),floatArrayOf(.25f,.72f),floatArrayOf(.5f,.72f),floatArrayOf(.75f,.72f),floatArrayOf(.12f,.48f),floatArrayOf(.32f,.48f),floatArrayOf(.5f,.48f),floatArrayOf(.68f,.48f),floatArrayOf(.88f,.48f),floatArrayOf(.35f,.16f),floatArrayOf(.65f,.16f))
+            else -> arrayOf(floatArrayOf(.5f,.91f),floatArrayOf(.18f,.72f),floatArrayOf(.39f,.72f),floatArrayOf(.61f,.72f),floatArrayOf(.82f,.72f),floatArrayOf(.38f,.51f),floatArrayOf(.62f,.51f),floatArrayOf(.2f,.3f),floatArrayOf(.5f,.3f),floatArrayOf(.8f,.3f),floatArrayOf(.5f,.12f))
+        }
+        for(i in points.indices){points[i][0]=p[i][0];points[i][1]=p[i][1]}
+        invalidate()
+    }
+    override fun onDraw(canvas:android.graphics.Canvas){
+        super.onDraw(canvas); val w=width.toFloat(); val h=height.toFloat()
+        canvas.drawRoundRect(0f,0f,w,h,16f,16f,pitch)
+        canvas.drawRect(w*.04f,h*.04f,w*.96f,h*.96f,lines)
+        canvas.drawLine(w*.04f,h*.5f,w*.96f,h*.5f,lines); canvas.drawCircle(w*.5f,h*.5f,h*.1f,lines)
+        canvas.drawRect(w*.28f,h*.04f,w*.72f,h*.2f,lines); canvas.drawRect(w*.28f,h*.8f,w*.72f,h*.96f,lines)
+        for(i in points.indices){val x=points[i][0]*w;val y=points[i][1]*h;canvas.drawCircle(x,y,radius,marker);canvas.drawText((i+1).toString(),x,y+number.textSize*.34f,number)}
+    }
+    override fun onTouchEvent(event:android.view.MotionEvent):Boolean{
+        val w=width.coerceAtLeast(1).toFloat();val h=height.coerceAtLeast(1).toFloat()
+        when(event.action){
+            android.view.MotionEvent.ACTION_DOWN->{selected=points.indices.minByOrNull{i->val dx=points[i][0]*w-event.x;val dy=points[i][1]*h-event.y;dx*dx+dy*dy}?:-1;return selected>=0}
+            android.view.MotionEvent.ACTION_MOVE->if(selected>=0){points[selected][0]=(event.x/w).coerceIn(.06f,.94f);points[selected][1]=(event.y/h).coerceIn(.06f,.94f);invalidate();return true}
+            android.view.MotionEvent.ACTION_UP,android.view.MotionEvent.ACTION_CANCEL->{val ok=selected>=0;selected=-1;return ok}
+        };return true
+    }
+}
+
 private class MatchPitchView(context: android.content.Context) : android.view.View(context) {
     private val grass = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.rgb(35, 115, 65)
