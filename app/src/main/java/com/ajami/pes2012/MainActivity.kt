@@ -62,6 +62,7 @@ class MainActivity : Activity() {
         addMenuButton(root, "چهره بازیکنان واقعی", null) { showPlayerFaces() }
         addMenuButton(root, "سیستم VAR", null) { showVarSystem() }
         addMenuButton(root, "مربیان کنار زمین", null) { showCoaches() }
+        addMenuButton(root, "Game Plan | ترکیب ۲۰۲۷", null) { showGamePlan() }
         addMenuButton(root, "مسابقه آزمایشی", null) { showMatchPrototype() }
         addMenuButton(root, "لیگ قهرمانان آسیا ۲", "نماینده ثبت‌شده ایران: گل‌گهر سیرجان")
 
@@ -105,6 +106,65 @@ class MainActivity : Activity() {
     }
 
 
+
+    private fun showGamePlan() {
+        val formations = arrayOf("4-3-3", "4-4-2", "4-2-3-1", "4-1-2-3", "4-3-1-2", "3-5-2", "3-4-3", "4-5-1", "5-3-2", "4-2-2-2")
+        val tactics = arrayOf("متعادل", "مالکیت توپ", "ضدحمله سریع", "بازی از جناحین", "پرس شدید", "دفاع فشرده")
+        val positions = arrayOf("دروازه‌بان", "مدافع چپ", "مدافع میانی", "مدافع میانی", "مدافع راست", "هافبک دفاعی", "هافبک میانی", "هافبک میانی", "وینگر چپ", "مهاجم", "وینگر راست")
+        var formationIndex = 2
+        var tacticIndex = 0
+        var captain = "انتخاب نشده"
+        var penalty = "انتخاب نشده"
+        val summary = TextView(this).apply {
+            setTextColor(Color.WHITE)
+            textSize = 15f
+            setPadding(12, 12, 12, 12)
+            text = "فصل ۲۰۲۶/۲۷ • ترکیب اصلی: ۱۱ بازیکن\nآرایش: ${formations[formationIndex]}\nتاکتیک: ${tactics[tacticIndex]}"
+        }
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(20, 12, 20, 8)
+            setBackgroundColor(Color.rgb(12, 35, 29))
+            addView(summary)
+        }
+        fun refresh() {
+            summary.text = "فصل ۲۰۲۶/۲۷ • ترکیب اصلی: ۱۱ بازیکن\nآرایش: ${formations[formationIndex]}\nتاکتیک: ${tactics[tacticIndex]}\nکاپیتان: $captain • پنالتی‌زن: $penalty"
+        }
+        fun choiceButton(label: String, values: Array<String>, selected: () -> Int, changed: (Int) -> Unit) {
+            val b = Button(this).apply {
+                text = label
+                isAllCaps = false
+                setOnClickListener {
+                    AlertDialog.Builder(this@MainActivity)
+                        .setTitle(label)
+                        .setSingleChoiceItems(values, selected()) { dialog, which ->
+                            changed(which)
+                            refresh()
+                            dialog.dismiss()
+                        }
+                        .setNegativeButton("بازگشت", null)
+                        .show()
+                }
+            }
+            panel.addView(b)
+        }
+        choiceButton("انتخاب آرایش", formations, { formationIndex }, { formationIndex = it })
+        choiceButton("تاکتیک تیم", tactics, { tacticIndex }, { tacticIndex = it })
+        choiceButton("تعیین کاپیتان", arrayOf("بازیکن ۱ تا ۱۱"), { 0 }) { captain = "بازیکن منتخب (نیازمند فهرست واقعی)" }
+        choiceButton("تعیین پنالتی‌زن", arrayOf("بازیکن ۱ تا ۱۱"), { 0 }) { penalty = "بازیکن منتخب (نیازمند فهرست واقعی)" }
+        val rosterNote = TextView(this).apply {
+            text = "\nفهرست بازیکنان و نیمکت ۲۰۲۷ پس از تأیید ترکیب رسمی باشگاه‌ها فعال می‌شود. در این نسخه هنوز بازیکن واقعی برای انتخاب بارگذاری نشده است."
+            setTextColor(Color.rgb(210, 235, 220))
+            textSize = 13f
+        }
+        panel.addView(rosterNote)
+        AlertDialog.Builder(this)
+            .setTitle("Game Plan | فصل ۲۰۲۶/۲۷")
+            .setView(panel)
+            .setPositiveButton("ذخیره تنظیمات", null)
+            .setNegativeButton("بستن", null)
+            .show()
+    }
 
     private fun showMatchPrototype() {
         val screen = LinearLayout(this).apply {
